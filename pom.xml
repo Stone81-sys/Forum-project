@@ -21,6 +21,13 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <!-- 构建项目指定编码集 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- 数据库连接-->
+        <mysql-connector.version>9.7.0</mysql-connector.version>
+        <!-- mybatis -->
+        <mybatis-starter>4.0.0</mybatis-starter>
+        <!-- 数据源 -->
+        <druid-starter>1.2.15</druid-starter>
+        <mybatis-generator-plugin-version>1.4.1</mybatis-generator-plugin-version>
     </properties>
     <dependencies>
         <dependency>
@@ -36,7 +43,7 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-            <scope>runtime</scope>
+            <version>${mysql-connector.version}</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -51,13 +58,17 @@
         <dependency>
             <groupId>org.mybatis.spring.boot</groupId>
             <artifactId>mybatis-spring-boot-starter-test</artifactId>
-            <version>4.0.1</version>
-            <scope>test</scope>
+            <version>${mybatis-starter}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
             <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-starter</artifactId>
+            <version>${druid-starter}</version>
         </dependency>
     </dependencies>
 
@@ -66,6 +77,32 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <!-- mybatis ⽣成器插件 -->
+            <plugin>
+            <groupId>org.mybatis.generator</groupId>
+            <artifactId>mybatis-generator-maven-plugin</artifactId>
+            <version>${mybatis-generator-plugin-version}</version>
+            <executions>
+            <execution>
+            <id>Generate MyBatis Artifacts</id>
+                <phase>deploy</phase>
+                <goals>
+                    <goal>generate</goal>
+                </goals>
+            </execution>
+            </executions>
+                <!-- 相关配置 -->
+                <configuration>
+                    <!-- 打开⽇志 -->
+                    <verbose>true</verbose>
+                    <!-- 允许覆盖 -->
+                    <overwrite>true</overwrite>
+                    <!-- 配置⽂件路径 -->
+                    <configurationFile>
+                        src/main/resources/mybatis/generatorConfig.xml
+                    </configurationFile>
+                </configuration>
             </plugin>
         </plugins>
     </build>
