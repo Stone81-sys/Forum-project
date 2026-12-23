@@ -1,6 +1,6 @@
 package org.example.forumproject;
 
-import jakarta.annotation.Resource;
+import javax.annotation.Resource;
 import org.example.forumproject.dao.UserMapper;
 import org.example.forumproject.model.User;
 import org.junit.jupiter.api.Test;

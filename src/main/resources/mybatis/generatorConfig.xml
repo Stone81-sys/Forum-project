@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
 <generatorConfiguration>
     <!-- 驱动包路径，location中路径替换成⾃⼰本地路径 -->
-    <classPathEntry location="D:\Maven\.m2\repository\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar"/>
+    <classPathEntry location="D:\Maven\.m2\repository\com\mysql\mysql-connector-j\8.0.33\mysql-connector-j-8.0.33.jar"/>
     <context id="DB2Tables" targetRuntime="MyBatis3">
         <!-- 禁⽤⾃动⽣成的注释 -->
         <commentGenerator>
