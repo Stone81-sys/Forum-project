@@ -44,7 +44,7 @@ public class SwaggerConfig {
         Docket docket = new Docket(DocumentationType.OAS_30)
                 .apiInfo(apiInfo())
                 .select()
-                .apis(RequestHandlerSelectors.basePackage("com.bitejiuyeke.forum.controller"))
+                .apis(RequestHandlerSelectors.basePackage("org.example.forumproject.controller"))
                 .paths(PathSelectors.any())
                 .build();
         return docket;
