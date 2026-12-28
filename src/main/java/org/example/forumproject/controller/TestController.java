@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/test")
 @RestController
 public class TestController {
+    /**
+     * 测试自定义类
+     */
     @ApiOperation("测试接口1:显示自定义异常信息")
     @GetMapping("/appexception")
     public void wa(){
