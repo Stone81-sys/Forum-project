@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>4.1.4</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>org.example</groupId>
@@ -21,19 +21,19 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <!-- 构建项目指定编码集 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- 数据库连接：由 Spring Boot 2.7 管理（com.mysql:mysql-connector-j 8.0.33）-->
-        <!-- mybatis：2.7 对应 2.x，这里用 2.3.2 -->
-        <mybatis-starter>2.3.2</mybatis-starter>
+        <!-- 数据库连接：由 Spring Boot 管理（com.mysql:mysql-connector-j）-->
+        <!-- mybatis：Boot 4 对应 4.x -->
+        <mybatis-starter>4.0.1</mybatis-starter>
         <!-- 数据源 -->
-        <druid-starter>1.2.15</druid-starter>
+        <druid-starter>1.2.28</druid-starter>
         <mybatis-generator-plugin-version>1.4.1</mybatis-generator-plugin-version>
-        <!--springfox-->
-        <springfox-boot-starter.version>3.0.0</springfox-boot-starter.version>
+        <!-- springdoc-openapi（OpenAPI 3） -->
+        <springdoc.version>3.3.1</springdoc.version>
     </properties>
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
         <dependency>
             <groupId>org.mybatis.spring.boot</groupId>
@@ -53,7 +53,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -69,14 +69,14 @@
         </dependency>
         <dependency>
             <groupId>com.alibaba</groupId>
-            <artifactId>druid-spring-boot-starter</artifactId>
+            <artifactId>druid-spring-boot-4-starter</artifactId>
             <version>${druid-starter}</version>
         </dependency>
-        <!-- API⽂档⽣成，基于swagger2 -->
+        <!-- API⽂档⽣成：springdoc-openapi（OpenAPI 3） -->
         <dependency>
-            <groupId>io.springfox</groupId>
-            <artifactId>springfox-boot-starter</artifactId>
-            <version>${springfox-boot-starter.version}</version>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
         </dependency>
         <!-- SpringBoot健康监控 -->
         <dependency>
