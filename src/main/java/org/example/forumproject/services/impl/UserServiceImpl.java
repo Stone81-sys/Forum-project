@@ -9,7 +9,9 @@ import org.example.forumproject.exception.ApplicationException;
 import org.example.forumproject.model.User;
 import org.example.forumproject.services.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+@Service
 @Slf4j
 public class UserServiceImpl implements IUserService {
     @Autowired
@@ -29,7 +31,7 @@ public class UserServiceImpl implements IUserService {
 
         //用户已存在
         User user1=userMapper.selectByName(user.getUsername());
-        if(user!=null){
+        if(user1!=null){
             log.error(ResultCode.FAILED_USER_EXISTS.toString());
             throw  new ApplicationException(AppResult.faluse(ResultCode.FAILED_USER_EXISTS));
         }
@@ -40,19 +42,19 @@ public class UserServiceImpl implements IUserService {
 
         }
         if(user.getArticleCount()==null){
-            user.setGender((byte) 0);
+            user.setArticleCount(0);
 
         }
         if(user.getIsAdmin()==null){
-            user.setGender((byte) 0);
+            user.setIsAdmin((byte) 0);
 
         }
         if(user.getState()==null){
-            user.setGender((byte) 0);
+            user.setState((byte) 0);
 
         }
         if(user.getDeleteState()==null){
-            user.setGender((byte) 0);
+            user.setDeleteState((byte) 0);
 
         }
 
