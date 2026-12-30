@@ -17,10 +17,8 @@ public enum ResultCode {
     ERROR_SERVICES (2000,"服务器内部错误"),
     ERROR_IS_NULL (2001,"ISNULL.");
 
-
     int code;
     String message;
-
 
     ResultCode(int code, String message) {
         this.code = code;
