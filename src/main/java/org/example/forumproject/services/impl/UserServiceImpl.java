@@ -11,6 +11,8 @@ import org.example.forumproject.services.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
+
 @Service
 @Slf4j
 public class UserServiceImpl implements IUserService {
@@ -57,6 +59,10 @@ public class UserServiceImpl implements IUserService {
             user.setDeleteState((byte) 0);
 
         }
+
+        Date date=new Date();
+        user.setCreateTime(date);
+        user.setUpdateTime(date);
 
         //新增识败
         int row= userMapper.insert(user);

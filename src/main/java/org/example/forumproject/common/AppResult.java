@@ -26,12 +26,12 @@ public class AppResult<T> {
     * 成功时返回结果
     */
 
-    public AppResult success(){
+    public static AppResult success(){
         return new AppResult(ResultCode.SUCCESS.getMessage(),ResultCode.SUCCESS.getCode(), null);
 
     }
 
-    public AppResult success(String message){
+    public static AppResult success(String message){
         return new AppResult(message,ResultCode.SUCCESS.getCode(), null);
 
     }
@@ -49,7 +49,7 @@ public class AppResult<T> {
     * 失败时返回结果
     * */
 
-    public AppResult faluse(){
+    public static AppResult faluse(){
         return new AppResult(ResultCode.FAILED.getMessage(),ResultCode.FAILED.getCode());
 
     }
